@@ -66,9 +66,6 @@ button,input{font:inherit;color:inherit}
 .facts{display:flex;flex-wrap:wrap;gap:6px 18px;margin:14px 0 0;padding:0;list-style:none;font-weight:500;font-size:14.5px}
 .facts li{display:flex;align-items:center;gap:7px}
 .facts li::before{content:"";width:9px;height:9px;border-radius:50%;background:#e2483d;flex:none}
-.watchlink{display:inline-flex;align-items:center;gap:8px;margin-top:16px;color:#fff;font-weight:500;font-size:15px;text-decoration:none;border:1.5px solid rgba(255,255,255,.75);border-radius:30px;padding:7px 16px 7px 8px;background:rgba(6,14,26,.35)}
-.watchlink:hover{background:#fff;color:var(--navy)}
-.watchlink svg{width:24px;height:24px;flex:none}
 @media (max-width:760px){
   .hero .pic{position:relative;width:100%;height:168px}
   .hero .pic::after{background:linear-gradient(180deg,rgba(14,39,66,0) 55%,var(--navy) 100%)}
@@ -91,7 +88,6 @@ button,input{font:inherit;color:inherit}
         <li>No upfront fees</li>
         <li>Your whole household can join</li>
       </ul>
-      <a class="watchlink" href="#watch" id="watchLink"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#a51c14"/><path d="M26 20v24l20-12z" fill="#fff"/></svg>Watch our ABC7 News interview</a>
     </div>
   </div>
 </section>
@@ -530,7 +526,6 @@ function start(saved) {
   if (MODE !== 'preview') {
     (function () { var a = $('abcVid'), d = document.createElement('div'); d.className = 'vid'; d.id = 'abcVid'; d.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/8xkG-Thh1Gg?start=59&rel=0&playsinline=1" title="ABC7 News interview with attorney Jackie Kruger" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>'; a.parentNode.replaceChild(d, a); })();
   }
-  $('watchLink').onclick = function (e) { e.preventDefault(); $('watch').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
   $('toTop').onclick = function () { $('addr').scrollIntoView({ behavior: 'smooth', block: 'center' }); setTimeout(function () { $('addr').focus({ preventScroll: true }); }, 450); };
   ['first', 'last', 'email'].forEach(function (k) { $(k).oninput = function () { S.f[k] = this.value; snap(); }; });
   $('cell').oninput = function () { this.value = fmtPhone(this.value); S.f.cell = this.value; snap(); };
